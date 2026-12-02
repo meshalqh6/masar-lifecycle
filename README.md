@@ -6,23 +6,19 @@
 
 Explore sample employees, onboard a fictional Latifa, try guided chat prompts and inspect the activity log. The web demo uses fictional data, scripted responses and simulated email. It does not connect to the local application's database, AI model or Gmail, and it does not send messages.
 
-A local AI agent project developed by our team, led by **Meshal Alqahtani**, as part of **SDAIA Academy's Building AI Agents program**. Masar helps manage the employee lifecycle through a tool-using HR assistant, contract review, onboarding workflows, compliance reminders and auditable actions.
+A local AI agent project developed by **Meshal Alqahtani** as part of **SDAIA Academy's Building AI Agents program**. Masar helps manage the employee lifecycle through a tool-using HR assistant, contract review, onboarding workflows, compliance reminders and auditable actions.
 
 Built with React + TypeScript, FastAPI, PostgreSQL 17 in Docker, and local Qwen through Ollama. This is an independent educational project; the program acknowledgment does not imply official endorsement or production certification.
 
 ## Acknowledgments
 
-Thank you to our instructor, **Latira Alabdulmuhsin**, for her instruction during SDAIA Academy's **Building AI Agents** program.
+Thank you to my instructor, **Latira Alabdulmuhsin**, for her instruction during SDAIA Academy's **Building AI Agents** program.
 
 ## Project team
 
 | Team member | Role |
 | --- | --- |
 | Meshal Alqahtani | Project Lead |
-| Mohammed Bafarat | AI Engineer |
-| Ahmed Balamsh | AI Engineer |
-| Nasser Alsheikh | Quality & Evaluation |
-| Ammar Alahmadi | Quality & Evaluation |
 
 ## Agent design
 
