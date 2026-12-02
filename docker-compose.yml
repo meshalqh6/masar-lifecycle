@@ -1,0 +1,42 @@
+name: masar-lifecycle
+services:
+  postgres:
+    image: postgres:17-bookworm
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:?Run scripts/setup.ps1}
+      POSTGRES_USER: ${POSTGRES_USER:?Run scripts/setup.ps1}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Run scripts/setup.ps1}
+    ports:
+      - "127.0.0.1:${POSTGRES_PORT:-55532}:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: [CMD-SHELL, 'pg_isready -U "$$POSTGRES_USER" -d "$$POSTGRES_DB"']
+      interval: 3s
+      timeout: 5s
+      retries: 30
+  mailpit:
+    image: axllent/mailpit:v1.27
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:1125:1025"
+      - "127.0.0.1:8125:8025"
+  postgres-test:
+    image: postgres:17-bookworm
+    profiles: [test]
+    environment:
+      POSTGRES_DB: masar_test
+      POSTGRES_USER: masar_test
+      POSTGRES_PASSWORD: ${TEST_DB_PASSWORD:?Run scripts/setup.ps1}
+    ports:
+      - "127.0.0.1:55533:5432"
+    tmpfs:
+      - /var/lib/postgresql/data
+    healthcheck:
+      test: [CMD-SHELL, 'pg_isready -U masar_test -d masar_test']
+      interval: 2s
+      timeout: 5s
+      retries: 30
+volumes:
+  postgres_data:

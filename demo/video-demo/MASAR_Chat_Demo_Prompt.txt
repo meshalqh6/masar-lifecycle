@@ -1,0 +1,5 @@
+Review the selected synthetic contract for Layan Demo. Retrieve the available company policies and use the activated onboarding policy. If none is active, stop and ask me to activate one; do not proceed without policy validation.
+
+If validation passes, start an onboarding journey for this document. Create the employee and contract records, generate the HR tasks and simulated IT requests, and send the approved welcome email only to welcome@masar.test. Reuse existing records and prevent duplicate email attempts on retries.
+
+Verify the saved results and report the journey ID, employee ID, task counts, email status and remaining human actions. Distinguish verified automation from completed employee onboarding, simulated IT from real provisioning, and SMTP acceptance from inbox delivery. If anything fails or requires review, explain the blocker and pause.
